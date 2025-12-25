@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши специализации | R-top</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/specializations.css">
+</head>
+<body>
+<style>
+    /* Десктоп - скрываем бургер меню */
+    @media (min-width: 993px) {
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        .mobile-nav {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+    }
+
+    /* Десктопные стили для баннеров */
+    @media (min-width: 993px) {
+        .banner-468x60, .banner-728x90 {
+            transform: scale(1);
+        }
+    }
+    /* Стили для страницы специализаций */
+
+    /* Герой-секция для специализаций */
+    .specializations-hero {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        padding: 180px 0 100px;
+    }
+
+    .specializations-hero h1 {
+        color: white;
+        font-size: 48px;
+        margin-bottom: 20px;
+    }
+
+    .specializations-hero p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 20px;
+        max-width: 800px;
+        margin: 0 auto 40px;
+    }
+
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 50px;
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 48px;
+        font-weight: 700;
+        color: #3498db;
+        margin-bottom: 5px;
+    }
+
+    .stat-text {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Основные специализации */
+    .main-specializations {
+        padding: 100px 0;
+        background-color: #f9f9f9;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+        color: #7f8c8d;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .specialization-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .spec-card {
+        background-color: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .spec-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .spec-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+    }
+
+    .seo-card::before {
+        background: linear-gradient(90deg, #2ecc71, #1abc9c);
+    }
+
+    .design-card::before {
+        background: linear-gradient(90deg, #9b59b6, #8e44ad);
+    }
+
+    .development-card::before {
+        background: linear-gradient(90deg, #3498db, #2980b9);
+    }
+
+    .smm-card::before {
+        background: linear-gradient(90deg, #e74c3c, #c0392b);
+    }
+
+    .spec-icon {
+        font-size: 50px;
+        margin-bottom: 20px;
+        height: 80px;
+        width: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin-bottom: 25px;
+    }
+
+    .seo-card .spec-icon {
+        background-color: rgba(46, 204, 113, 0.1);
+        color: #2ecc71;
+    }
+
+    .design-card .spec-icon {
+        background-color: rgba(155, 89, 182, 0.1);
+        color: #9b59b6;
+    }
+
+    .development-card .spec-icon {
+        background-color: rgba(52, 152, 219, 0.1);
+        color: #3498db;
+    }
+
+    .smm-card .spec-icon {
+        background-color: rgba(231, 76, 60, 0.1);
+        color: #e74c3c;
+    }
+
+    .spec-card h3 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+
+    .spec-description {
+        color: #7f8c8d;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .spec-details h4 {
+        font-size: 18px;
+        margin: 20px 0 10px;
+        color: #2c3e50;
+    }
+
+    .spec-details ul {
+        padding-left: 20px;
+        margin-bottom: 20px;
+    }
+
+    .spec-details li {
+        margin-bottom: 8px;
+        color: #555;
+        position: relative;
+    }
+
+    .spec-details li::before {
+        content: '•';
+        color: #3498db;
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+    }
+
+    .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .tool {
+        background-color: #f8f9fa;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        color: #555;
+        border: 1px solid #e9ecef;
+    }
+
+    .spec-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    .spec-stat {
+        text-align: center;
+    }
+
+    .stat-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #3498db;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #7f8c8d;
+    }
+
+    /* Процесс работы */
+    .work-process {
+        padding: 100px 0;
+        background-color: white;
+    }
+
+    .process-steps {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .process-step {
+        display: flex;
+        margin-bottom: 40px;
+        align-items: flex-start;
+    }
+
+    .step-number {
+        font-size: 24px;
+        font-weight: 700;
+        color: #3498db;
+        background-color: #f8f9fa;
+        height: 60px;
+        width: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin-right: 25px;
+        flex-shrink: 0;
+        border: 3px solid #e9ecef;
+    }
+
+    .step-content {
+        flex-grow: 1;
+        background-color: #f8f9fa;
+        padding: 25px;
+        border-radius: 10px;
+        border-left: 5px solid #3498db;
+    }
+
+    .step-content h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+
+    .step-content p {
+        color: #7f8c8d;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    .step-content ul {
+        padding-left: 20px;
+    }
+
+    .step-content li {
+        margin-bottom: 8px;
+        color: #555;
+    }
+
+    /* Технологии */
+    .technologies {
+        padding: 100px 0;
+        background-color: #f9f9f9;
+    }
+
+    .tech-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .tech-category {
+        background-color: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .tech-category h3 {
+        font-size: 22px;
+        margin-bottom: 25px;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+    }
+
+    .tech-category h3 i {
+        margin-right: 10px;
+        color: #3498db;
+    }
+
+    .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .tech-item {
+        text-align: center;
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .tech-icon {
+        height: 60px;
+        width: 60px;
+        background-color: #3498db;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        margin: 0 auto 10px;
+    }
+
+    .tech-name {
+        font-size: 14px;
+        color: #555;
+    }
+
+    /* CTA секция */
+    .specializations-cta {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        color: white;
+        text-align: center;
+    }
+
+    .specializations-cta h2 {
+        color: white;
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+
+    .specializations-cta p {
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 700px;
+        margin: 0 auto 40px;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .secondary-button {
+        display: inline-block;
+        background-color: transparent;
+        color: white;
+        padding: 14px 32px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .secondary-button:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: white;
+    }
+
+    /* Активный пункт меню */
+    .nav-links a.active,
+    .mobile-nav a.active {
+        color: #3498db;
+        font-weight: 600;
+        position: relative;
+    }
+
+    .nav-links a.active::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #3498db;
+    }
+
+    /* Мобильная адаптация для специализаций */
+    @media (max-width: 992px) {
+        .specializations-hero h1 {
+            font-size: 36px;
+        }
+
+        .specializations-hero p {
+            font-size: 18px;
+        }
+
+        .hero-stats {
+            gap: 40px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+        }
+
+        .specialization-cards {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .specializations-hero {
+            padding: 150px 0 80px;
+        }
+
+        .specializations-hero h1 {
+            font-size: 30px;
+        }
+
+        .hero-stats {
+            gap: 30px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+        }
+
+        .stat-text {
+            font-size: 16px;
+        }
+
+        .process-step {
+            flex-direction: column;
+        }
+
+        .step-number {
+            margin-right: 0;
+            margin-bottom: 15px;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cta-buttons .cta-button,
+        .cta-buttons .secondary-button {
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .specializations-hero h1 {
+            font-size: 26px;
+        }
+
+        .specializations-hero p {
+            font-size: 16px;
+        }
+
+        .hero-stats {
+            gap: 20px;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .specialization-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .spec-card {
+            padding: 20px;
+        }
+
+        .tech-categories {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>
+<!-- Шапка -->
+<header>
+    <div class="container">
+        <div class="header-content">
+            <a href="index.html" class="logo">R<span>-top</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html#services">Услуги</a></li>
+                <li><a href="specializations.html" class="active">Специализации</a></li>
+                <li><a href="index.html#faq">FAQ</a></li>
+                <li><a href="index.html#advantages">Преимущества</a></li>
+                <li><a href="index.html#about">О компании</a></li>
+                <li><a href="banners.html">Баннеры</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+            </ul>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Мобильное меню -->
+        <ul class="mobile-nav" id="mobileNav">
+            <li><a href="index.html#services">Услуги</a></li>
+            <li><a href="specializations.html" class="active">Специализации</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="index.html#advantages">Преимущества</a></li>
+            <li><a href="index.html#about">О компании</a></li>
+            <li><a href="banners.html">Баннеры</a></li>
+            <li><a href="index.html#contact">Контакты</a></li>
+            <li><a href="#" class="cta-button" id="openModalMobile">Заказать услугу</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- Герой-секция для страницы специализаций -->
+<section class="hero specializations-hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Наши специализации</h1>
+            <p>Мы предлагаем полный спектр услуг в области веб-разработки и цифрового маркетинга. Каждое направление возглавляют эксперты с опытом работы более 10 лет.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-text">лет на рынке</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-text">успешных проектов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-text">специалистов</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Основные специализации -->
+<section class="main-specializations">
+    <div class="container">
+        <h2 class="section-title">Ключевые направления</h2>
+        <p class="section-subtitle">Мы сфокусированы на четырех основных направлениях, которые охватывают полный цикл разработки и продвижения цифровых продуктов.</p>
+
+        <div class="specialization-cards">
+            <!-- SEO -->
+            <div class="spec-card seo-card">
+                <div class="spec-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>SEO-оптимизация</h3>
+                <p class="spec-description">Комплексное продвижение сайтов в поисковых системах для увеличения органического трафика.</p>
+
+                <div class="spec-details">
+                    <h4>Что мы делаем:</h4>
+                    <ul>
+                        <li>Технический SEO-аудит сайта</li>
+                        <li>Оптимизация контента и мета-тегов</li>
+                        <li>Построение ссылочной массы</li>
+                        <li>Локальное SEO для бизнеса</li>
+                        <li>Анализ и отчётность</li>
+                    </ul>
+
+                    <h4>Инструменты:</h4>
+                    <div class="tools">
+                        <span class="tool">Google Analytics</span>
+                        <span class="tool">Google Search Console</span>
+                        <span class="tool">Ahrefs</span>
+                        <span class="tool">Screaming Frog</span>
+                    </div>
+
+                    <div class="spec-stats">
+                        <div class="spec-stat">
+                            <div class="stat-value">+40-150%</div>
+                            <div class="stat-label">рост трафика</div>
+                        </div>
+                        <div class="spec-stat">
+                            <div class="stat-value">3-12 мес.</div>
+                            <div class="stat-label">срок выхода в ТОП</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дизайн и брендинг -->
+            <div class="spec-card design-card">
+                <div class="spec-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>Дизайн и брендинг</h3>
+                <p class="spec-description">Создание уникального визуального образа компании, который выделит вас среди конкурентов.</p>
+
+                <div class="spec-details">
+                    <h4>Что мы делаем:</h4>
+                    <ul>
+                        <li>Разработка логотипа и фирменного стиля</li>
+                        <li>UI/UX дизайн сайтов и приложений</li>
+                        <li>Создание презентаций и полиграфии</li>
+                        <li>Дизайн для социальных сетей</li>
+                        <li>Айдентика и гайдлайны</li>
+                    </ul>
+
+                    <h4>Инструменты:</h4>
+                    <div class="tools">
+                        <span class="tool">Figma</span>
+                        <span class="tool">Adobe Creative Cloud</span>
+                        <span class="tool">Sketch</span>
+                        <span class="tool">InVision</span>
+                    </div>
+
+                    <div class="spec-stats">
+                        <div class="spec-stat">
+                            <div class="stat-value">5-20 дней</div>
+                            <div class="stat-label">сроки проекта</div>
+                        </div>
+                        <div class="spec-stat">
+                            <div class="stat-value">3 варианта</div>
+                            <div class="stat-label">концепции на выбор</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Разработка -->
+            <div class="spec-card development-card">
+                <div class="spec-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Веб-разработка</h3>
+                <p class="spec-description">Создание современных, быстрых и безопасных сайтов любого уровня сложности.</p>
+
+                <div class="spec-details">
+                    <h4>Что мы делаем:</h4>
+                    <ul>
+                        <li>Разработка на Tilda (от 7 дней)</li>
+                        <li>Корпоративные сайты и порталы</li>
+                        <li>Интернет-магазины и CRM</li>
+                        <li>Мобильные приложения</li>
+                        <li>Техническая поддержка</li>
+                    </ul>
+
+                    <h4>Технологии:</h4>
+                    <div class="tools">
+                        <span class="tool">HTML5/CSS3/JS</span>
+                        <span class="tool">React/Vue.js</span>
+                        <span class="tool">PHP/Python</span>
+                        <span class="tool">WordPress/Tilda</span>
+                    </div>
+
+                    <div class="spec-stats">
+                        <div class="spec-stat">
+                            <div class="stat-value">от 7 дней</div>
+                            <div class="stat-label">экспресс-разработка</div>
+                        </div>
+                        <div class="spec-stat">
+                            <div class="stat-value">12 мес.</div>
+                            <div class="stat-label">гарантия на код</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SMM и реклама -->
+            <div class="spec-card smm-card">
+                <div class="spec-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3>SMM и реклама</h3>
+                <p class="spec-description">Продвижение бизнеса в социальных сетях и настройка эффективной рекламы.</p>
+
+                <div class="spec-details">
+                    <h4>Что мы делаем:</h4>
+                    <ul>
+                        <li>Стратегия продвижения в соцсетях</li>
+                        <li>Настройка таргетированной рекламы</li>
+                        <li>Контекстная реклама (Яндекс.Директ, Google Ads)</li>
+                        <li>Создание контента и ведение сообществ</li>
+                        <li>Аналитика и оптимизация кампаний</li>
+                    </ul>
+
+                    <h4>Инструменты:</h4>
+                    <div class="tools">
+                        <span class="tool">Facebook Ads</span>
+                        <span class="tool">Google Ads</span>
+                        <span class="tool">ВКонтакте</span>
+                        <span class="tool">Telegram</span>
+                    </div>
+
+                    <div class="spec-stats">
+                        <div class="spec-stat">
+                            <div class="stat-value">-25%</div>
+                            <div class="stat-label">стоимость лида</div>
+                        </div>
+                        <div class="spec-stat">
+                            <div class="stat-value">3-5 дней</div>
+                            <div class="stat-label">запуск кампании</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Процесс работы -->
+<section class="work-process">
+    <div class="container">
+        <h2 class="section-title">Как мы работаем</h2>
+        <p class="section-subtitle">Четкий процесс, который гарантирует качество и соблюдение сроков на каждом этапе.</p>
+
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>Анализ и планирование</h3>
+                    <p>Изучаем ваш бизнес, цели и целевую аудиторию. Разрабатываем стратегию и план работ.</p>
+                    <ul>
+                        <li>Брифование и аналитика</li>
+                        <li>Анализ конкурентов</li>
+                        <li>Разработка ТЗ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>Дизайн и прототипирование</h3>
+                    <p>Создаем прототипы и дизайн-концепции. Согласовываем визуальную часть проекта.</p>
+                    <ul>
+                        <li>Создание прототипов</li>
+                        <li>Разработка дизайна</li>
+                        <li>Утверждение макетов</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3>Разработка</h3>
+                    <p>Программируем функционал, интегрируем системы, проводим тестирование.</p>
+                    <ul>
+                        <li>Верстка и программирование</li>
+                        <li>Интеграция с системами</li>
+                        <li>Тестирование и отладка</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Запуск и поддержка</h3>
+                    <p>Размещаем проект на хостинге, обучаем пользователей, обеспечиваем поддержку.</p>
+                    <ul>
+                        <li>Размещение на хостинге</li>
+                        <li>Обучение и документация</li>
+                        <li>Техническая поддержка</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Технологии -->
+<section class="technologies">
+    <div class="container">
+        <h2 class="section-title">Технологии и инструменты</h2>
+        <p class="section-subtitle">Мы используем современный стек технологий, который подбирается индивидуально под каждый проект.</p>
+
+        <div class="tech-categories">
+            <div class="tech-category">
+                <h3><i class="fas fa-desktop"></i> Фронтенд</h3>
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <div class="tech-icon">HTML</div>
+                        <div class="tech-name">HTML</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">CSS</div>
+                        <div class="tech-name">CSS/SCSS</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">JS</div>
+                        <div class="tech-name">JavaScript</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">R</div>
+                        <div class="tech-name">React</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">V</div>
+                        <div class="tech-name">Vue.js</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-category">
+                <h3><i class="fas fa-server"></i> Бэкенд</h3>
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <div class="tech-icon">P</div>
+                        <div class="tech-name">PHP</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">Py</div>
+                        <div class="tech-name">Python</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">N</div>
+                        <div class="tech-name">Node.js</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">SQL</div>
+                        <div class="tech-name">MySQL</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">PG</div>
+                        <div class="tech-name">PostgreSQL</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-category">
+                <h3><i class="fas fa-cube"></i> CMS и платформы</h3>
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <div class="tech-icon">W</div>
+                        <div class="tech-name">WordPress</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">T</div>
+                        <div class="tech-name">Tilda</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">1C</div>
+                        <div class="tech-name">1C-Битрикс</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">OC</div>
+                        <div class="tech-name">OpenCart</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">WC</div>
+                        <div class="tech-name">WooCommerce</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA секция -->
+<section class="specializations-cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Готовы начать проект?</h2>
+            <p>Оставьте заявку, и наши специалисты свяжутся с вами для бесплатной консультации. Мы подберем оптимальное решение под ваши задачи и бюджет.</p>
+            <div class="cta-buttons">
+                <button class="cta-button" id="openModalSpecializations">Обсудить проект</button>
+                <a href="index.html#contact" class="secondary-button">Связаться с нами</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Подвал -->
+<footer id="contact">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>R-top</h3>
+                <p>Веб-разработка и продвижение в интернет. 20 лет опыта в создании и продвижении цифровых решений для бизнеса.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Специализации</h3>
+                <ul>
+                    <li><a href="#seo">SEO-оптимизация</a></li>
+                    <li><a href="#design">Дизайн и брендинг</a></li>
+                    <li><a href="#development">Веб-разработка</a></li>
+                    <li><a href="#smm">SMM и реклама</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Контакты</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                    <li><i class="fas fa-envelope"></i> info@r-top.ru</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Примерная, д. 10</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Быстрая связь</h3>
+                <p>Есть вопрос или хотите заказать услугу? Оставьте заявку, и мы свяжемся с вами в ближайшее время.</p>
+                <button class="cta-button" id="openModalFooter">Оставить заявку</button>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2023 R-top. Все права защищены. <a href="index.html">Главная</a> | <a href="banners.html">Баннеры</a></p>
+        </div>
+    </div>
+</footer>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <button class="close-modal" id="closeModal">&times;</button>
+        <h2>Обсудить проект</h2>
+        <form id="specializationsForm">
+            <div class="form-group">
+                <label for="spec-name">Ваше имя *</label>
+                <input type="text" id="spec-name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="spec-phone">Телефон *</label>
+                <input type="tel" id="spec-phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="spec-service">Интересующая специализация *</label>
+                <select id="spec-service" name="service" required>
+                    <option value="" disabled selected>Выберите специализацию</option>
+                    <option value="SEO-оптимизация">SEO-оптимизация</option>
+                    <option value="Дизайн и брендинг">Дизайн и брендинг</option>
+                    <option value="Веб-разработка">Веб-разработка</option>
+                    <option value="SMM и реклама">SMM и реклама</option>
+                    <option value="Комплексное решение">Комплексное решение</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="spec-budget">Бюджет проекта</label>
+                <select id="spec-budget" name="budget">
+                    <option value="" selected>Не определен</option>
+                    <option value="до 50 тыс. руб.">до 50 тыс. руб.</option>
+                    <option value="50-100 тыс. руб.">50-100 тыс. руб.</option>
+                    <option value="100-300 тыс. руб.">100-300 тыс. руб.</option>
+                    <option value="300+ тыс. руб.">300+ тыс. руб.</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="spec-message">Опишите ваш проект</label>
+                <textarea id="spec-message" name="message" placeholder="Расскажите о вашем бизнесе, целях проекта и пожеланиях"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Отправить заявку</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Плавная прокрутка к якорям
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = mobileNav.classList.contains('active')
+                    ? '<i class="fas fa-times"></i>'
+                    : '<i class="fas fa-bars"></i>';
+            });
+        }
+
+        // Закрытие мобильного меню при клике на ссылку
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav a');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileNav) {
+                    mobileNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+    });
+</script>
+<script>
+    // Модальное окно
+    document.addEventListener('DOMContentLoaded', function() {
+        const modalOverlay = document.getElementById('modalOverlay');
+        const openModalButtons = document.querySelectorAll('#openModal, #openModalMobile, #openModalFooter');
+        const closeModalButton = document.getElementById('closeModal');
+        const serviceForm = document.getElementById('serviceForm');
+
+        // Открытие модального окна
+        if (openModalButtons.length > 0) {
+            openModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (modalOverlay) {
+                        modalOverlay.style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+
+                        // Закрыть мобильное меню если открыто
+                        const mobileNav = document.getElementById('mobileNav');
+                        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                        if (mobileNav && mobileNav.classList.contains('active')) {
+                            mobileNav.classList.remove('active');
+                            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                    }
+                });
+            });
+        }
+
+        // Закрытие модального окна
+        if (closeModalButton) {
+            closeModalButton.addEventListener('click', () => {
+                if (modalOverlay) {
+                    modalOverlay.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Закрытие модального окна при клике вне его
+        if (modalOverlay) {
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) {
+                    modalOverlay.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Обработка формы
+        if (serviceForm) {
+            serviceForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Сбор данных формы
+                const formData = {
+                    name: document.getElementById('name').value,
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    service: document.getElementById('service').value,
+                    message: document.getElementById('message').value
+                };
+
+                // В реальном приложении здесь будет отправка данных на сервер
+                console.log('Данные формы:', formData);
+
+                // Сообщение об успешной отправке
+                alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.');
+
+                // Закрытие модального окна и сброс формы
+                if (modalOverlay) {
+                    modalOverlay.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+                serviceForm.reset();
+            });
+        }
+    });
+</script>
+<script>
+    // Дополнительный JavaScript для страницы специализаций
+    document.addEventListener('DOMContentLoaded', function() {
+        // Инициализация интерактивных элементов на странице специализаций
+
+        // Анимация появления карточек при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за карточками специализаций
+        const specCards = document.querySelectorAll('.spec-card');
+        specCards.forEach(card => {
+            observer.observe(card);
+        });
+
+        // Наблюдаем за шагами процесса
+        const processSteps = document.querySelectorAll('.process-step');
+        processSteps.forEach(step => {
+            observer.observe(step);
+        });
+
+        // Наблюдаем за технологиями
+        const techCategories = document.querySelectorAll('.tech-category');
+        techCategories.forEach(category => {
+            observer.observe(category);
+        });
+
+        // Добавляем CSS для анимаций
+        const style = document.createElement('style');
+        style.textContent = `
+        .spec-card, .process-step, .tech-category {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .spec-card.animate-in,
+        .process-step.animate-in,
+        .tech-category.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .spec-card:nth-child(2) { transition-delay: 0.1s; }
+        .spec-card:nth-child(3) { transition-delay: 0.2s; }
+        .spec-card:nth-child(4) { transition-delay: 0.3s; }
+
+        .process-step:nth-child(2) { transition-delay: 0.1s; }
+        .process-step:nth-child(3) { transition-delay: 0.2s; }
+        .process-step:nth-child(4) { transition-delay: 0.3s; }
+
+        .tech-category:nth-child(2) { transition-delay: 0.1s; }
+        .tech-category:nth-child(3) { transition-delay: 0.2s; }
+    `;
+        document.head.appendChild(style);
+
+        // Обработка формы на странице специализаций
+        const specializationsForm = document.getElementById('specializationsForm');
+        if (specializationsForm) {
+            specializationsForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Сбор данных формы
+                const formData = {
+                    name: document.getElementById('spec-name').value,
+                    phone: document.getElementById('spec-phone').value,
+                    service: document.getElementById('spec-service').value,
+                    budget: document.getElementById('spec-budget').value,
+                    message: document.getElementById('spec-message').value
+                };
+
+                // В реальном приложении здесь будет отправка данных на сервер
+                console.log('Данные формы специализаций:', formData);
+
+                // Сообщение об успешной отправке
+                alert('Спасибо! Ваша заявка на консультацию отправлена. Наш специалист свяжется с вами в течение 2 часов в рабочее время.');
+
+                // Закрытие модального окна и сброс формы
+                const modalOverlay = document.getElementById('modalOverlay');
+                if (modalOverlay) {
+                    modalOverlay.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+                specializationsForm.reset();
+            });
+        }
+
+        // Открытие модального окна для специализаций
+        const openModalButtons = document.querySelectorAll('#openModalSpecializations, #openModalFooter');
+        const closeModalButton = document.getElementById('closeModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+
+        if (openModalButtons.length > 0) {
+            openModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (modalOverlay) {
+                        modalOverlay.style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+
+                        // Закрыть мобильное меню если открыто
+                        const mobileNav = document.getElementById('mobileNav');
+                        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                        if (mobileNav && mobileNav.classList.contains('active')) {
+                            mobileNav.classList.remove('active');
+                            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                    }
+                });
+            });
+        }
+
+        if (closeModalButton) {
+            closeModalButton.addEventListener('click', () => {
+                if (modalOverlay) {
+                    modalOverlay.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        if (modalOverlay) {
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) {
+                    modalOverlay.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Обновляем активное состояние меню
+        const currentPage = window.location.pathname.split('/').pop();
+        if (currentPage === 'specializations.html') {
+            const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === 'specializations.html') {
+                    link.classList.add('active');
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>
